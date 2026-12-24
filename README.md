@@ -88,24 +88,31 @@ The app runs on:
 
 - http://localhost:3000
 
-## Production and deployment
+## Production and Deployment
 
-### Backend deployment
+Charis is deployed with the following setup:
 
-This repository includes a Render configuration file at [`render.yaml`](render.yaml) for the backend service.
+- **Frontend:** Vercel
+- **Backend:** Render
+- **Database:** MongoDB Atlas
+- **AI Integration:** Groq (Llama 3.1 8B Instant)
 
-Use the following deployment variables in Render:
+### Environment Variables
 
-- `MONGODB_URI` — your MongoDB Atlas or MongoDB-hosted connection string
-- `JWT_SECRET` — a long secure secret
-- `CLIENT_ORIGIN` — your deployed frontend origin
-- `GROQ_API_KEY` — if using the Groq provider
-- `OLLAMA_BASE_URL` — if using Ollama in production
-- `OLLAMA_MODEL` — the model name to use
+The backend requires the following environment variables:
 
-### Frontend deployment
+| Variable | Description |
+|---|---|
+| `MONGODB_URI` | MongoDB connection string |
+| `JWT_SECRET` | Secret used for JWT authentication |
+| `CLIENT_ORIGIN` | Frontend application URL |
+| `GROQ_API_KEY` | Groq API key |
+| `OLLAMA_BASE_URL` | Ollama server URL |
+| `OLLAMA_MODEL` | Ollama model name |
 
-The frontend is designed to be deployed on Vercel using the supplied configuration. Set the frontend runtime environment variables in Vercel to match the deployed backend URL.
+### Running Locally
+
+For local development, configure the required environment variables in the respective frontend and backend environment files before starting the application.
 
 ## Notes on AI behavior
 
