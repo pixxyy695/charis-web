@@ -1,14 +1,23 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { AppProviders } from "@/components/providers/AppProviders";
 
-const display = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  style: ["normal", "italic"],
+const display = localFont({
+  src: [
+    {
+      path: "../../public/fonts/CormorantGaramond.woff2",
+      weight: "300 700",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/CormorantGaramond-Italic.woff2",
+      weight: "300 700",
+      style: "italic",
+    },
+  ],
   variable: "--font-display",
+  display: "swap",
 });
 
 const dmSans = localFont({
