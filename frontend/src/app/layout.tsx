@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { Cormorant_Garamond } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { AppProviders } from "@/components/providers/AppProviders";
 
@@ -10,10 +11,10 @@ const display = Cormorant_Garamond({
   variable: "--font-display",
 });
 
-const body = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const dmSans = localFont({
+  src: "../../public/fonts/DM-Sans.woff2",
   variable: "--font-body",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -28,8 +29,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
-      <body className="font-body antialiased"><AppProviders>{children}</AppProviders></body>
+    <html lang="en" className={`${display.variable} ${dmSans.variable}`}>
+      <body className="font-body antialiased">
+        <AppProviders>{children}</AppProviders>
+      </body>
     </html>
   );
 }
